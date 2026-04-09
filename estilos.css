@@ -1,0 +1,354 @@
+:root {
+    --bg: #0f1724;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --accent: #6c5ce7;
+    --accent-2: #00b894;
+    --max-width: 1100px;
+    --ff: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    font-size: 16px;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: var(--ff);
+    color: #0b1220;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.25rem
+}
+
+/* Header */
+.site-header {
+    background: transparent;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 30
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    text-decoration: none;
+    color: inherit
+}
+
+.logo img {
+    height: 44px;
+    width: auto;
+    display: block
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.05rem
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 600
+}
+
+.main-nav a:hover {
+    color: var(--accent)
+}
+
+/* Hamburger */
+.menu-toggle {
+    display: none
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    padding: .5rem
+}
+
+.hamburger span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background: var(--muted);
+    margin: 5px 0;
+    border-radius: 3px;
+    transition: all .25s
+}
+
+/* Hero */
+.hero {
+    padding: 3.5rem 0
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem
+}
+
+.hero-content h1 {
+    font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+    margin: 0 0 .5rem
+}
+
+.lead {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 1rem
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: .8rem 1.25rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700
+}
+
+.hero-image{
+    height: 40vh;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(12, 13, 20, .08);
+    background-color:#f3f4f6;
+}
+.hero-image img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    object-position:center;
+}
+
+/* Sobre */
+.sobre {
+    padding: 2.5rem 0
+}
+
+.sobre p {
+    max-width: 70ch;
+    color: var(--muted)
+}
+
+/* Serviços - Grid responsivo */
+.servicos {
+    padding: 2.5rem 0
+}
+
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem
+}
+
+.servico-card {
+    background: var(--card);
+    padding: 1.15rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(12, 13, 20, .04)
+}
+
+.servico-card h3 {
+    margin-top: 0
+}
+
+/* Depoimentos */
+.depoimentos {
+    padding: 2.5rem 0
+}
+
+.depoimentos-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem
+}
+
+.depoimento {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(12, 13, 20, .04)
+}
+
+.depoimento p {
+    margin: 0 0 .5rem;
+    color: var(--muted)
+}
+
+.depoimento cite {
+    font-size: .9rem;
+    color: #111
+}
+
+/* Contato */
+.contato {
+    padding: 2.5rem 0
+}
+
+.contato-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 2rem;
+    align-items: start
+}
+
+.contato-info p {
+    margin: .4rem 0;
+    color: var(--muted)
+}
+
+.contato-form {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(12, 13, 20, .04);
+    display: flex;
+    flex-direction: column;
+    gap: .65rem
+}
+
+.contato-form label {
+    font-weight: 600;
+    font-size: .95rem
+}
+
+.contato-form input,
+.contato-form textarea {
+    padding: .6rem .8rem;
+    border: 1px solid #e6e9ef;
+    border-radius: 8px;
+    font-size: 1rem
+}
+
+.contato-form button {
+    align-self: flex-start
+}
+
+/* Footer */
+.site-footer {
+    padding: 1.5rem 0;
+    border-top: 1px solid #eff2f7;
+    margin-top: 2rem
+}
+
+.footer-inner p {
+    color: var(--muted);
+    margin: 0
+}
+
+/* Responsividade */
+@media (max-width:900px) {
+    .hero-grid {
+        grid-template-columns: 1fr
+    }
+
+    .contato-grid {
+        grid-template-columns: 1fr
+    }
+
+    .header-inner {
+        gap: .5rem
+    }
+}
+
+@media (max-width:700px) {
+    .main-nav {
+        position: fixed;
+        inset: 72px 12px auto 12px;
+        background: #fff;
+        border-radius: 10px;
+        padding: 1rem;
+        box-shadow: 0 8px 30px rgba(12, 13, 20, .08);
+        transform: scale(.98);
+        opacity: 0;
+        pointer-events: none;
+        transition: all .22s
+    }
+
+    .main-nav ul {
+        flex-direction: column
+    }
+
+    .hamburger {
+        display: block
+    }
+
+    .menu-toggle:checked+.hamburger span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg)
+    }
+
+    .menu-toggle:checked+.hamburger span:nth-child(2) {
+        opacity: 0
+    }
+
+    .menu-toggle:checked+.hamburger span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg)
+    }
+
+    .menu-toggle:checked~.main-nav {
+        opacity: 1;
+        pointer-events: auto;
+        transform: scale(1)
+    }
+
+    .main-nav a {
+        padding: .5rem 0
+    }
+}
+
+@media (max-width:420px) {
+    .brand {
+        display: none
+    }
+
+    .logo img {
+        height: 40px
+    }
+
+    .container {
+        padding: 0 1rem
+    }
+}
+
+/* Pequenas melhorias de acessibilidade visual */
+a:focus {
+    outline: 3px solid rgba(108, 92, 231, .18);
+    outline-offset: 3px
+}
