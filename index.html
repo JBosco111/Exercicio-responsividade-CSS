@@ -12,13 +12,14 @@
 </head>
 
 <body>
-    <header class="site-header">
-        <div class="container header-inner">
-            <a class="logo" href="#">
+    <!-- Header -->
+    <header class="header">
+        <div class="container header__inner">
+            <a class="header__brand logo" href="#">
                 <img src="assets/logo_projeto-bg.png"
                     srcset="assets/logo_projeto-bg.png 1x, assets/logo_projeto-bg.png 2x"
                     alt="Logo Agência Criativa Web">
-                <span class="brand">Agência Criativa Web</span>
+                <span class="header__brand-title brand">Agência Criativa Web</span>
             </a>
 
             <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menu">
@@ -28,58 +29,62 @@
                 <span></span>
             </label>
 
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#sobre">Sobre Nós</a></li>
-                    <li><a href="#servicos">Serviços</a></li>
-                    <li><a href="#depoimentos">Depoimentos</a></li>
-                    <li><a href="#contato">Contato</a></li>
+            <nav class="nav main-nav" aria-label="Menu principal">
+                <ul class="nav__list">
+                    <li><a class="nav__link" href="#home">Home</a></li>
+                    <li><a class="nav__link" href="#sobre">Sobre Nós</a></li>
+                    <li><a class="nav__link" href="#servicos">Serviços</a></li>
+                    <li><a class="nav__link" href="#depoimentos">Depoimentos</a></li>
+                    <li><a class="nav__link" href="#contato">Contato</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main>
+        <!-- Hero -->
         <section id="home" class="hero">
-            <div class="container hero-grid">
-                <div class="hero-content">
+            <div class="container hero__grid">
+                <div class="hero__content">
                     <h1>Design digital que conecta marcas e pessoas</h1>
                     <p class="lead">Criamos experiências visuais e digitais com estratégia, criatividade e desempenho.
                     </p>
-                    <a class="btn-primary" href="#contato">Fale com a gente</a>
+                    <a class="btn btn--primary" href="#contato">Fale com a gente</a>
                 </div>
-                <div class="hero-image">
+                <div class="hero__image hero-image">
                     <img src="assets/equipe%20trabalhando.png" srcset="assets/equipe%20trabalhando.png 1x" alt="Equipe trabalhando" loading="lazy">
                 </div>
             </div>
         </section>
 
+        <!-- Sobre -->
         <section id="sobre" class="sobre">
             <div class="container">
                 <h2>Sobre Nós</h2>
-                <p>Somos uma agência independente focada em design e desenvolvimento web, dedicada a transformar ideias
-                    em produtos digitais relevantes. Valorizamos estética, usabilidade e resultados mensuráveis.</p>
+                <div class="sobre__text">
+                    <p>Somos uma agência independente focada em design e desenvolvimento web, dedicada a transformar ideias em produtos digitais relevantes. Valorizamos estética, usabilidade e resultados mensuráveis.</p>
+                </div>
             </div>
         </section>
 
+        <!-- Serviços -->
         <section id="servicos" class="servicos">
             <div class="container">
                 <h2>Serviços</h2>
-                <div class="servicos-grid">
-                    <article class="servico-card">
+                <div class="servicos__grid servicos-grid">
+                    <article class="servico-card servicos__item">
                         <h3>Design Gráfico</h3>
                         <p>Identidade visual, materiais para impressão e digital.</p>
                     </article>
-                    <article class="servico-card">
+                    <article class="servico-card servicos__item">
                         <h3>Desenvolvimento Web</h3>
                         <p>Sites responsivos, performáticos e acessíveis.</p>
                     </article>
-                    <article class="servico-card">
+                    <article class="servico-card servicos__item">
                         <h3>Branding</h3>
                         <p>Estratégia de marca, posicionamento e guidelines.</p>
                     </article>
-                    <article class="servico-card">
+                    <article class="servico-card servicos__item">
                         <h3>UX/UI</h3>
                         <p>Pesquisa, prototipação e testes de usabilidade.</p>
                     </article>
@@ -87,10 +92,11 @@
             </div>
         </section>
 
+        <!-- Depoimentos -->
         <section id="depoimentos" class="depoimentos">
             <div class="container">
                 <h2>Depoimentos</h2>
-                <div class="depoimentos-list">
+                <div class="depoimentos__list depoimentos-list">
                     <blockquote class="depoimento">
                         <p>"A equipe elevou nossa marca. Profissionais, rápidos e criativos."</p>
                         <cite>— Marina Silva, CEO - Loja X</cite>
@@ -103,9 +109,10 @@
             </div>
         </section>
 
+        <!-- Contato -->
         <section id="contato" class="contato">
-            <div class="container contato-grid">
-                <div class="contato-info">
+            <div class="container contato__grid contato-grid">
+                <div class="contato__info contato-info">
                     <h2>Contato</h2>
                     <p>Endereço: Rua Exemplo, 123 — Cidade, Estado</p>
                     <p>Telefone: (11) 99999-9999</p>
@@ -122,13 +129,14 @@
                     <label for="mensagem">Mensagem</label>
                     <textarea id="mensagem" name="mensagem" rows="6" required></textarea>
 
-                    <button class="btn-primary" type="submit">Enviar mensagem</button>
+                    <button class="btn btn--primary" type="submit">Enviar mensagem</button>
                 </form>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
+    <!-- Footer -->
+    <footer class="footer site-footer">
         <div class="container footer-inner">
             <p>© <span id="ano"></span> Agência Criativa Web — Todos os direitos reservados.</p>
         </div>
