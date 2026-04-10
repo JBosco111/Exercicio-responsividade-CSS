@@ -86,8 +86,6 @@ body {
 .header__brand-title,
 .brand { font-weight: 700; font-size: 1.05rem }
 
-.nav,
-.main-nav { /* bloco nav */ }
 .nav__list,
 .main-nav ul {
     display: flex;
