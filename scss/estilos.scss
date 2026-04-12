@@ -1,0 +1,9 @@
+// Arquivo principal SASS — importa partials com @use
+@use 'variaveis' as *;
+@use 'mixins' as mix;
+@use 'layout';
+@use 'base';
+@use 'componentes';
+
+/* Observação: compile este arquivo com o seu build SASS (dart-sass) para gerar `css/estilos.css`.
+   Exemplo: `sass --no-source-map sass/estilos.scss css/estilos.css` */

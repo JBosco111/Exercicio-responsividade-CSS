@@ -1,0 +1,72 @@
+@use 'variaveis' as *;
+@use 'mixins' as mix;
+
+// Botões - metodologia BEM (btn, btn--modifier)
+.btn { @include mix.btn-basic(); }
+.btn--primary { @include mix.btn-basic($cor-primaria); }
+.btn--secondary { @include mix.btn-basic($cor-secundaria); }
+
+// Card
+.card {
+  background: $card;
+  padding: $espacamento;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(12, 13, 20, .04);
+
+  &__title { font-size: 1.125rem; margin-bottom: $espacamento / 2; }
+  &__body { font-size: .95rem; color: darken($texto, 10%); }
+}
+
+// Menu / Nav
+.nav {
+  &__list { display: flex; gap: $espacamento; list-style: none; padding: 0; margin: 0 }
+  &__link { text-decoration: none; color: $muted; font-weight: 600; padding: .4rem .6rem; border-radius: 8px; }
+  &__link:hover { color: $cor-primaria }
+  &__item--active &__link { color: $cor-primaria; font-weight: 700 }
+}
+
+// Hero
+.hero { padding: $espacamento * 3.5; }
+.hero__grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: $espacamento * 2 }
+.hero__image { height: 40vh; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(12,13,20,.08); background-color: lighten($cor-fundo, 5%); }
+.hero__image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover; /* preenche o container sem barras brancas */
+  object-position: center;
+  border-radius: inherit;
+}
+
+// Responsividade simples com aninhamento
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: 1fr }
+  .contato__grid { grid-template-columns: 1fr }
+}
+
+/* Seções: Sobre, Serviços, Depoimentos, Contato */
+.sobre { padding: $espacamento * 2.5 }
+.sobre__text p { max-width: 70ch; color: $muted }
+
+.servicos { padding: $espacamento * 2.5 }
+.servicos__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: $espacamento; margin-top: $espacamento }
+.servico-card,
+.servicos__item { padding: $espacamento * 1.15; border-radius: 10px }
+.servico-card h3 { margin-top: 0 }
+
+.depoimentos { padding: $espacamento * 2.5 }
+.depoimentos__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: $espacamento }
+.depoimento { padding: $espacamento; border-radius: 10px }
+.depoimento p { margin: 0 0 $espacamento / 2; color: $muted }
+.depoimento cite { font-size: .9rem; color: darken($texto, 5%) }
+
+.contato { padding: $espacamento * 2.5 }
+.contato__grid { display: grid; grid-template-columns: 1fr 420px; gap: $espacamento * 2; align-items: start }
+.contato__info p, .contato-info p { margin: .4rem 0; color: $muted }
+.contato-form { display: flex; flex-direction: column; gap: .65rem }
+.contato-form label { font-weight: 600; font-size: .95rem }
+.contato-form input, .contato-form textarea { padding: .6rem .8rem; border: 1px solid #e6e9ef; border-radius: 8px; font-size: 1rem }
+.contato-form button { align-self: flex-start }
+
+.site-footer, .footer { padding: $espacamento * 1.5; border-top: 1px solid #eff2f7; margin-top: $espacamento * 2 }
+.footer-inner p { color: $muted; margin: 0 }

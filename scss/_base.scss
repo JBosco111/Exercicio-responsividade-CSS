@@ -1,0 +1,35 @@
+
+@use 'variaveis' as *;
+@use 'layout' as layout;
+
+/* Reset e base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: $font-base;
+  color: $texto;
+  background: linear-gradient(180deg, $cor-fundo 0%, #ffffff 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+.container { max-width: $container-max; margin: 0 auto; padding: 0 $espacamento; }
+
+a { color: $cor-primaria; text-decoration: none; }
+
+.u-hidden { display: none !important }
+.u-center { text-align: center }
+
+/* Utilitários adicionais */
+.u-mb-1 { margin-bottom: $espacamento }
+
+/* Compatibilidade com classes antigas (usa mixins públicos do layout) */
+.site-header { @include layout.header-base(); }
+.header-inner { @include layout.header-inner(); }
+.logo { @include layout.header-brand(); }
+.brand { @include layout.header-brand-title(); }
+
+/* Acessibilidade */
+a:focus { outline: 3px solid rgba($cor-primaria, .18); outline-offset: 3px }
